@@ -1,0 +1,39 @@
+# Environments
+.env
+myenv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# VSCode
+.vscode/
+
+# Config
+backend/config/bigquery_config.json
+backend/.env
+
+# Frontend
+# dependencies
+frontend/node_modules
+frontend/.pnp
+frontend/.pnp.js
+
+# testing
+frontend/coverage
+
+# production
+frontend/build
+
+# misc
+.DS_Store
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/.env
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
