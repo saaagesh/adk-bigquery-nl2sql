@@ -3,7 +3,7 @@
 This guide provides comprehensive instructions for testing your BigQuery NL2SQL application with the `thelook_ecommerce` dataset.
 
 ## Dataset Information
-- **Project ID**: `gen-lang-client-0232642257`
+- **Project ID**: (Get from bigquery_config.json)
 - **Dataset**: `bigquery-public-data.thelook_ecommerce`
 - **Tables**: orders, products, events, inventory_items, users, order_items, distribution_centers
 - **Authentication**: Using gcloud (already configured)
@@ -158,7 +158,7 @@ Here are some natural language queries you can test with the system:
 1. **Authentication Error**:
    ```bash
    gcloud auth login
-   gcloud config set project gen-lang-client-0232642257
+   gcloud config set project <your-bigquery-project-id>
    ```
 
 2. **Missing Dependencies**:

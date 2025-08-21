@@ -16,7 +16,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def setup_bigquery_client():
     """Setup BigQuery client with your project"""
     try:
-        client = bigquery.Client(project='gen-lang-client-0232642257')
+        from config.config_manager import ConfigManager
+        config_manager = ConfigManager()
+        config = config_manager.get_bigquery_config()
+        client = bigquery.Client(project=config.project_id)
         print("✅ BigQuery client initialized")
         return client
     except Exception as e:
@@ -193,10 +196,14 @@ def test_table_exploration(client):
 
 def main():
     """Main testing function"""
+    from config.config_manager import ConfigManager
+    config_manager = ConfigManager()
+    config = config_manager.get_bigquery_config()
+
     print("🧪 BigQuery NL2SQL Manual Testing")
     print("=" * 40)
-    print(f"Project: gen-lang-client-0232642257")
-    print(f"Dataset: bigquery-public-data.thelook_ecommerce")
+    print(f"Project: {config.project_id}")
+    print(f"Dataset: {config.datasets[0].dataset_id if config.datasets else 'N/A'}")
     print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 40)
     

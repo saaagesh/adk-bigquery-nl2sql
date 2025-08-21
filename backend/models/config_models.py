@@ -63,6 +63,7 @@ class DatasetConfig(BaseModel):
     description: Optional[str] = Field(None, description="Dataset description")
     location: str = Field(default="US", description="Dataset location")
     tables: List[TableConfig] = Field(default_factory=list, description="Tables in the dataset")
+    table_config_files: Optional[List[str]] = Field(None, description="List of table config files")
     labels: Dict[str, str] = Field(default_factory=dict, description="Dataset labels")
     
     @validator('dataset_id')
@@ -90,9 +91,11 @@ class DatasetConfig(BaseModel):
 class BigQueryConfig(BaseModel):
     """Main BigQuery configuration"""
     project_id: str = Field(..., description="Google Cloud project ID")
+    gemini_project_id: Optional[str] = Field(None, description="Google Cloud project ID for Gemini")
+    gemini_model: Optional[str] = Field(None, description="Gemini model name")
     datasets: List[DatasetConfig] = Field(default_factory=list, description="Available datasets")
     credentials_path: Optional[str] = Field(None, description="Path to service account credentials")
-    location: str = Field(default="US", description="Default location for operations")
+    gemini_location: str = Field(default="us-central1", description="Default location for Gemini operations")
     query_timeout: int = Field(default=300, description="Query timeout in seconds")
     max_results: int = Field(default=10000, description="Maximum number of results to return")
     

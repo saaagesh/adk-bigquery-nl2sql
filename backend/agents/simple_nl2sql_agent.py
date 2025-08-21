@@ -13,110 +13,61 @@ from google.genai import types, Client
 from google.cloud import bigquery
 
 from models.config_models import BigQueryConfig
+from config.config_manager import ConfigManager
 
 logger = logging.getLogger(__name__)
 
-# Initialize clients
-vertex_project = os.getenv("GOOGLE_CLOUD_PROJECT", "gen-lang-client-0232642257")
-location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+# Initialize ConfigManager
+config_manager = ConfigManager()
 
-try:
-    llm_client = Client(vertexai=True, project=vertex_project, location=location)
-except Exception:
-    # Fallback for development
-    llm_client = None
+def get_config() -> BigQueryConfig:
+    """Get the BigQuery configuration."""
+    return config_manager.get_bigquery_config()
 
-bq_client = None
+def get_llm_client() -> Client:
+    """Get the LLM client."""
+    config = get_config()
+    try:
+        return Client(vertexai=True, project=config.gemini_project_id, location=config.gemini_location)
+    except Exception:
+        # Fallback for development
+        return None
 
-def get_bq_client():
+def get_bq_client() -> bigquery.Client:
     """Get BigQuery client."""
-    global bq_client
-    if bq_client is None:
-        bq_client = bigquery.Client(project="gen-lang-client-0232642257")
-    return bq_client
+    config = get_config()
+    return bigquery.Client(project=config.project_id)
 
-def get_database_settings():
+def get_database_settings() -> Dict[str, Any]:
     """Get database settings with schema information."""
-    # For now, return the thelook_ecommerce schema
-    schema = """
--- BigQuery thelook_ecommerce dataset schema
-
-CREATE OR REPLACE TABLE `bigquery-public-data.thelook_ecommerce.orders` (
-  order_id INTEGER,
-  user_id INTEGER,
-  status STRING,
-  created_at TIMESTAMP,
-  returned_at TIMESTAMP,
-  shipped_at TIMESTAMP,
-  delivered_at TIMESTAMP,
-  num_of_item INTEGER
-);
-
-CREATE OR REPLACE TABLE `bigquery-public-data.thelook_ecommerce.products` (
-  id INTEGER,
-  cost FLOAT,
-  category STRING,
-  name STRING,
-  brand STRING,
-  retail_price FLOAT,
-  department STRING,
-  sku STRING,
-  distribution_center_id INTEGER
-);
-
-CREATE OR REPLACE TABLE `bigquery-public-data.thelook_ecommerce.users` (
-  id INTEGER,
-  first_name STRING,
-  last_name STRING,
-  email STRING,
-  age INTEGER,
-  gender STRING,
-  state STRING,
-  street_address STRING,
-  postal_code STRING,
-  city STRING,
-  country STRING,
-  latitude FLOAT,
-  longitude FLOAT,
-  traffic_source STRING,
-  created_at TIMESTAMP
-);
-
-CREATE OR REPLACE TABLE `bigquery-public-data.thelook_ecommerce.order_items` (
-  id INTEGER,
-  order_id INTEGER,
-  user_id INTEGER,
-  product_id INTEGER,
-  inventory_item_id INTEGER,
-  status STRING,
-  created_at TIMESTAMP,
-  shipped_at TIMESTAMP,
-  delivered_at TIMESTAMP,
-  returned_at TIMESTAMP,
-  sale_price FLOAT
-);
-
--- Example data:
--- orders table has ~100,000 orders
--- products table has ~30,000 products  
--- users table has ~100,000 users
--- order_items table has ~200,000 order items
-"""
+    config = get_config()
     
+    schema_parts = []
+    for dataset in config.datasets:
+        for table in dataset.tables:
+            schema_parts.append(f"CREATE OR REPLACE TABLE `{config.project_id}.{dataset.dataset_id}.{table.table_id}` (")
+            for column in table.columns:
+                schema_parts.append(f"  {column.name} {column.type},")
+            schema_parts.append(");")
+            schema_parts.append("")
+
     return {
-        "bq_project_id": "bigquery-public-data",
-        "bq_dataset_id": "thelook_ecommerce", 
-        "bq_ddl_schema": schema
+        "bq_project_id": config.project_id,
+        "bq_dataset_id": config.datasets[0].dataset_id if config.datasets else "",
+        "bq_ddl_schema": "\n".join(schema_parts)
     }
 
 def nl2sql_tool(question: str, tool_context: ToolContext) -> str:
     """Generate SQL from natural language question."""
     
+    config = get_config()
+    llm_client = get_llm_client()
+
     prompt_template = """
 You are a BigQuery SQL expert. Generate a SQL query to answer the user's question using the provided schema.
 
 **Guidelines:**
-- Use full table names with backticks: `bigquery-public-data.thelook_ecommerce.table_name`
+- Use full table names with backticks: `{project_id}.{dataset_id}.table_name`
 - Return only the SQL query, no explanations
 - Use proper BigQuery syntax
 - Limit results to 1000 rows maximum
@@ -134,12 +85,17 @@ You are a BigQuery SQL expert. Generate a SQL query to answer the user's questio
     database_settings = tool_context.state.get("database_settings", get_database_settings())
     schema = database_settings["bq_ddl_schema"]
     
-    prompt = prompt_template.format(SCHEMA=schema, QUESTION=question)
+    prompt = prompt_template.format(
+        project_id=database_settings["bq_project_id"],
+        dataset_id=database_settings["bq_dataset_id"],
+        SCHEMA=schema, 
+        QUESTION=question
+    )
     
     try:
         if llm_client:
             response = llm_client.models.generate_content(
-                model="gemini-2.0-flash-exp",
+                model=config.gemini_model,
                 contents=prompt,
                 config=types.GenerateContentConfig(temperature=0.1)
             )
@@ -164,25 +120,18 @@ You are a BigQuery SQL expert. Generate a SQL query to answer the user's questio
 def generate_simple_sql(question: str) -> str:
     """Simple fallback SQL generation for development."""
     question_lower = question.lower()
+    config = get_config()
+    project_id = config.project_id
+    dataset_id = config.datasets[0].dataset_id if config.datasets else ""
     
-    if "total" in question_lower and "orders" in question_lower:
-        if "2024" in question:
-            return """
-SELECT COUNT(*) as total_orders 
-FROM `bigquery-public-data.thelook_ecommerce.orders` 
-WHERE EXTRACT(YEAR FROM created_at) = 2024
-"""
-        else:
-            return "SELECT COUNT(*) as total_orders FROM `bigquery-public-data.thelook_ecommerce.orders`"
+    if "total" in question_lower and "claims" in question_lower:
+        return f"SELECT COUNT(*) as total_claims FROM `{project_id}.{dataset_id}.MED_CLM_LN_FACT`"
     
-    elif "users" in question_lower and ("count" in question_lower or "total" in question_lower):
-        return "SELECT COUNT(*) as total_users FROM `bigquery-public-data.thelook_ecommerce.users`"
-    
-    elif "products" in question_lower and ("count" in question_lower or "total" in question_lower):
-        return "SELECT COUNT(*) as total_products FROM `bigquery-public-data.thelook_ecommerce.products`"
-    
+    elif "claim line statuses" in question_lower:
+        return f"SELECT CLM_LN_STS_CD, COUNT(*) as status_count FROM `{project_id}.{dataset_id}.MED_CLM_LN_FACT` GROUP BY CLM_LN_STS_CD"
+        
     else:
-        return "SELECT COUNT(*) as total_orders FROM `bigquery-public-data.thelook_ecommerce.orders`"
+        return f"SELECT COUNT(*) as total_claims FROM `{project_id}.{dataset_id}.MED_CLM_LN_FACT`"
 
 def execute_sql_tool(sql_query: str, tool_context: ToolContext) -> Dict[str, Any]:
     """Execute SQL query and return results."""
@@ -344,7 +293,6 @@ def setup_before_agent_call(callback_context: CallbackContext):
 
 # Create the simple NL2SQL agent following ADK patterns
 simple_nl2sql_agent = Agent(
-    model="gemini-2.0-flash-exp",
     name="simple_nl2sql_agent",
     instruction="""
 You are a helpful BigQuery NL2SQL assistant. Your job is to:

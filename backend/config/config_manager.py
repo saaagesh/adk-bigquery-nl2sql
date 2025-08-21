@@ -74,6 +74,17 @@ class ConfigManager:
             
             with open(self.config_file_path, 'r') as f:
                 config_data = json.load(f)
+
+            # Load table configurations from separate files
+            for dataset_config in config_data.get('datasets', []):
+                if 'table_config_files' in dataset_config:
+                    tables = []
+                    for table_file in dataset_config['table_config_files']:
+                        table_file_path = os.path.join(os.path.dirname(self.config_file_path), table_file)
+                        with open(table_file_path, 'r') as f:
+                            table_data = json.load(f)
+                            tables.append(table_data)
+                    dataset_config['tables'] = tables
             
             config = BigQueryConfig(**config_data)
             logger.info(f"Configuration loaded from {self.config_file_path}")

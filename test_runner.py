@@ -156,8 +156,11 @@ def run_quick_test():
     
     # Test 3: BigQuery connection
     print("\n3. BigQuery Connection:")
+    from backend.config.config_manager import ConfigManager
+    config_manager = ConfigManager()
+    config = config_manager.get_bigquery_config()
     run_command(
-        "python -c \"from google.cloud import bigquery; client = bigquery.Client(project='gen-lang-client-0232642257'); print('✅ BigQuery client created')\"",
+        f"python -c \"from google.cloud import bigquery; client = bigquery.Client(project='{config.project_id}'); print('✅ BigQuery client created')\"",
         cwd=backend_dir,
         description="BigQuery client creation"
     )
@@ -212,10 +215,13 @@ def main():
         print("2. Test the API at http://localhost:5000/api/health")
         print("3. Use the frontend to interact with the NL2SQL system")
     else:
+        from backend.config.config_manager import ConfigManager
+        config_manager = ConfigManager()
+        config = config_manager.get_bigquery_config()
         print("❌ Some tests failed. Please check the output above.")
         print("\nTroubleshooting:")
         print("1. Ensure gcloud is authenticated: gcloud auth login")
-        print("2. Set the correct project: gcloud config set project gen-lang-client-0232642257")
+        print(f"2. Set the correct project: gcloud config set project {config.project_id}")
         print("3. Install dependencies: pip install -r adk-bigquery-nl2sql/backend/requirements.txt")
     
     sys.exit(0 if success else 1)

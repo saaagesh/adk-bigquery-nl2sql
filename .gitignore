@@ -37,3 +37,17 @@ frontend/.env
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Data files
+11.5.2
+MED_CLM_LN_ADDON_FACT.csv
+MED_CLM_LN_ADDON_FACT.xlsx
+MED_CLM_LN_FACT.csv
+MED_CLM_LN_FACT.xlsx
+
+# Swap files
+backend/config/.bigquery_config.json.swp
+
+# Generated JSON files
+backend/config/MED_CLM_LN_ADDON_FACT.json
+backend/config/MED_CLM_LN_FACT.json

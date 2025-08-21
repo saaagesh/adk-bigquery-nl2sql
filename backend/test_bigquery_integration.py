@@ -19,8 +19,11 @@ def test_bigquery_connection():
     print("🔍 Testing BigQuery Connection...")
     
     try:
+        from config.config_manager import ConfigManager
+        config_manager = ConfigManager()
+        config = config_manager.get_bigquery_config()
         # Initialize BigQuery client using gcloud auth
-        client = bigquery.Client(project='gen-lang-client-0232642257')
+        client = bigquery.Client(project=config.project_id)
         
         # Test basic connection
         query = "SELECT 1 as test_connection"
@@ -170,10 +173,14 @@ def test_api_with_real_data():
 
 def run_comprehensive_test():
     """Run all tests in sequence"""
+    from config.config_manager import ConfigManager
+    config_manager = ConfigManager()
+    config = config_manager.get_bigquery_config()
+
     print("🚀 BigQuery NL2SQL Integration Test")
     print("=" * 50)
-    print(f"Project ID: gen-lang-client-0232642257")
-    print(f"Dataset: bigquery-public-data.thelook_ecommerce")
+    print(f"Project ID: {config.project_id}")
+    print(f"Dataset: {config.datasets[0].dataset_id if config.datasets else 'N/A'}")
     print(f"Timestamp: {datetime.now().isoformat()}")
     print("=" * 50)
     
