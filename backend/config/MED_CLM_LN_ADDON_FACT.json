@@ -1,0 +1,1734 @@
+{
+  "table_id": "MED_CLM_LN_ADDON_FACT",
+  "description": "MED_CLM_LN_ADDON_FACT",
+  "columns": [
+    {
+      "name": "AEDW_HLH_EVNT_SK",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The identifier of information about a set of health services performed by a provider(s) for a member on a given date or dates, in a setting, submitted to a health plan for reimbursement consideration or utilization tracking."
+    },
+    {
+      "name": "HLH_EVNT_LN_ID",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "The identifier of detailed information about a particular health service performed by a provider(s) for a member on a given date or date range, in a setting, submitted to a health plan for reimbursement consideration or utilization tracking."
+    },
+    {
+      "name": "LOAD_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Record-level technical field that denotes frequency (M = Monthly, created with monthly refresh, D = Daily for new records after monthly refresh, X = Updates to a monthly record).  Used in the creation of AEDW views."
+    },
+    {
+      "name": "POSTED_YR_MO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "This Information Layer attribute is derived by extracting the year and month from the POSTED_DT field.  (see POSTED_DT for more information)."
+    },
+    {
+      "name": "INCUR_YR_MO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "The Incurred Year Month is the year and month a service occurred.\nFor HMK Inpatient lines, the CLM_SRVC_FROM_DT (claim level service begin date) is used to do the derivation.  This is so ALL lines of an inpatient claim have the SAME INCUR_YR_MO."
+    },
+    {
+      "name": "NATL_ACCT_YR_MO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "This Information Layer attribute is derived by extracting the year and month from the NATL_ACCT_RPT_DT. (see NATL_ACCT_RPT_DT for more information)."
+    },
+    {
+      "name": "IPDR_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Inter plan data reporting - Unique  number to identify a national account customer"
+    },
+    {
+      "name": "CLM_LN_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates whether or not a specific medical claim line is approved for payment. Actual payment may be positive, negative (e.g. reversal), or zero. (For claims paid on a per case or per diem basis, this attribute indicates whether or not the line is approved as part of the per case or per diem payment.) These codes indicate whether or not a specific medical claim line is Approved for payment (A), Paid (P), Capitated (C), Denied (D), Fees only (I), Other (O) or Inactive (X).  See business rule link for how these values are derived."
+    },
+    {
+      "name": "POSTED_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The date that the claim line was loaded (posted).  This date can change, e.g., when a data integrity (DI) historical update occurs to the claim line.  NOTE: in most cases this date is the same as the Posted GL Date, it is not always the same."
+    },
+    {
+      "name": "PAY_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The date a claim was actually paid to a provider and a check was generated."
+    },
+    {
+      "name": "NATL_ACCT_RPT_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "This is the posted date as re-stated by the NAHIST processing for historical claims posted through 7-31-2010. The NATL_ACCT_RPT_DT is defaulted to the POSTED_DT for MHS and Legacy claims with POSTED_DT = '8/1/2010'. The NATL_ACCT_RPT_DT for OSCAR claims is defaulted to the POSTED_GL_DT."
+    },
+    {
+      "name": "NATL_ACCT_RPT_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates that the historical claims posted through 7/31/2010 were included in NAHIST processing. All MHS and Legacy claims with a POSTED_DT = 8/1/2010 and OSCAR claims are defaulted to 'Y'."
+    },
+    {
+      "name": "NATL_ACCT_ADJ_LN_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field indicates that an adjustment was needed to account for a difference in the charges/pay amount on the NAHIST record vs what came through MHS or Legacy data with a posted date through 8/1/2010. This adjustment indicator only applies for claims with a DATA_SRC_CD of 'NAHL' or 'NAHM' or 'NAHA'. For claims data other than NAHIST the NATL_ACCT_ADJ_LN_IND is always defaulted to 'N'."
+    },
+    {
+      "name": "ENRL_ACCT_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A billing account number used in MHS to group together multiple account IDs to one premium bill"
+    },
+    {
+      "name": "MHS_BRN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the Branch Code of the MHS Claim Number. Branch Codes can have some built in intelligence and should be specific to the claim processing (ITS, Adjustments, Integrated, Converted, etc)"
+    },
+    {
+      "name": "MHS_CLM_DT",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the claim number batch date of the MHS claim number in CCYYMMDD format."
+    },
+    {
+      "name": "MHS_BATCH_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the batch sequence number (3 byte-field) of the MHS claim number."
+    },
+    {
+      "name": "MHS_SEQ_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the claim sequence number (3 byte-field) of the MHS claim number."
+    },
+    {
+      "name": "MHS_CLM_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the Branch Code of the MHS Claim Number. Branch Codes can have some built in intelligence and should be specific to the claim processing (ITS, Adjustments, Integrated, Converted, etc)"
+    },
+    {
+      "name": "LEG_CLM_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Numeric field that represents the source claim number in the format of LLYYDDDNNNNN:                    LL = Lot Number - assigned by user                  DDD = Julian date                                      NNNNN = Unique claim number  ID"
+    },
+    {
+      "name": "LEG_TP_OF_SRVC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The legacy type of service code is the general categorization used to define the type of service as professional, inpatient, outpatient or other. Populated only on claims sourced from raw data."
+    },
+    {
+      "name": "CLM_FORM_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The type of claim form submitted by the provider.  Examples: U - UB92 (Facility Provider), H - HCFA 1500 (Physician)."
+    },
+    {
+      "name": "BILL_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The bill type code provides specific information about the bill for billing purposes. The first digit of the three digit number identifies the type of facility, the second digit classifies the type of care being billed (bill classification) and the third digit indicates the sequence of the bill for a specific episode of care. Values per UB92. This field is not populated on raw data claims (data source = LEG) or on HCFA 1500 (professional) claims. For MHS it is populated by concatenating 2 fields: factyp (facility type) and clmfrq (claim frequency)."
+    },
+    {
+      "name": "DRG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the diagnosis-related group (DRG) code that was assigned when the claim was adjudicated and paid.  The DRG represents a comprehensive medical summary of the services rendered during an acute inpatient admission and is used to classify inpatient claims for payment purposes."
+    },
+    {
+      "name": "SBMT_DRG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Submitted Diagnosis-Related Group code is the DRG submitted by a provider on a claim. The code represents a comprehensive medical summary of the services rendered during an acute inpatient admission and is used to classify inpatient claims for payment purposes."
+    },
+    {
+      "name": "ASG_DRG_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Assigned DRG Version ID is the DRG version on which the claim was paid.  The version of the assigned DRG is based on the Provider ID, Date of Service and Line of Business."
+    },
+    {
+      "name": "SBMT_DRG_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Submitted DRG Version Indicator determines the DRG version that was submitted on the claim. The CMS update DRG's on an annual basis according to the Federal fiscal year, effective in October. Every year the changes are tied to a version number and may result in a complete renumbering and renaming of DRG's."
+    },
+    {
+      "name": "ADM_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "Date that the patient was admitted to the hospital for an inpatient stay."
+    },
+    {
+      "name": "DSCHG_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The Discharge Date is the ending date for a medical inpatient admission when the patient is discharged from the hospital"
+    },
+    {
+      "name": "PTNT_DSCHG_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Used on inpatient facility claims to indicate the status of a patient when they are discharged from an inpatient stay.\n01 Discharged to home or self-care (routine discharge)\n02 Discharged/transferred to another short-term general hospital\n03 Discharged/transferred to a skilled nursing facility\n04 Discharged /transferred to an intermediate care facility\n05 Discharged/transferred to another type of institution (including\ndistinct parts) or referred for outpatient services to another\ninstitution\n06 Discharged/transferred to home under care of organized home\nhealth service organization\n07 Left against medical advice or discontinued care\n08 Discharged/transferred to home under care of home iv therapy\nprovider\n09 Admitted as an inpatient to this hospital\n20 Expired (or did not recover-Christian Science patient)\n30 Still a patient or expected to return for outpatient services\n31-39 Reserved for National Assignment\n40 Expired at home (for hospice care only)\n41 Expired in a medical facility such as a hospital, SNF, ICF or\nfree-standing hospice (for hospice care only)\n42 Expired, place unknown (for hospice care only)\n43 Discharged/Transferred to a Federal Hospital\n50 Discharged to hospice, Home\n51 Discharged to hospice, Medical facility"
+    },
+    {
+      "name": "BILL_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The billed charges from a provider submitted on a claim."
+    },
+    {
+      "name": "CLM_LN_SRVC_FROM_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The beginning date for a medical service on a medical claim Line.  For an inpatient facility claim it most often represents the admission date unless the claim is an interim bill or there are multiple room and board lines on the claim (which may happen if the patient switched rooms/units).  On a Professional Claim, it will represent the date of the service described by the line."
+    },
+    {
+      "name": "CLM_LN_SRVC_TO_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The ending date of service for a medical claim line.  Will not always be populated on professional claim lines.  Almost never populated on Blue Guest (away from home) claims."
+    },
+    {
+      "name": "COINS_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Amount to be collected from the patient as coinsurance, such as 20% of the total drug or other medical cost. The amount represented here will be the dollars paid by the patient, not the percentage used to determine that amount.\n\nFor example: for a $150 claim with 20% coinsurance, the amount in this field would be $30.00.\n\nCoinsurance is the percentage of costs of a covered health care service you pay (20%, for example) after you've paid your deductible.\n\nLet's say your health insurance plan's allowed amount for an office visit is $100 and your coinsurance is 20%.\nIf you've paid your deductible: You pay 20% of $100, or $20. The insurance company pays the rest.\nIf you haven't met your deductible: You pay the full allowed amount, $100.\n\nExample of coinsurance with high medical costs\nLet's say the following amounts apply to your plan and you need a lot of treatment for a serious condition. Allowable costs are $12,000.\nDeductible: $3,000\nCoinsurance: 20%\nOut-of-pocket maximum: $6,850\nYou'd pay all of the first $3,000 (your deductible).\nYou'll pay 20% of the remaining $9,000, or $1,800 (your coinsurance).\nSo your total out-of-pocket costs would be $4,800 \u2014 your $3,000 deductible plus your $1,800 coinsurance.\nIf your total out-of-pocket costs reach $6,850, you'd pay only that amount, including your deductible and coinsurance. The insurance company would pay for all covered services for the rest of your plan year."
+    },
+    {
+      "name": "COPAY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The dollar amount of a claim or service that a member is responsible for paying at the time the service is provided.  The member copay amount specified by a plan. Also referred to as \"true copay\" or \"base copay\"."
+    },
+    {
+      "name": "DED_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The portion of the amount paid by the patient that is applied to deductible. A non-zero value may occur when the plan requires a deductible and the deductible has not yet been reached for the applicable time period."
+    },
+    {
+      "name": "O_INS_COV_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "This is populated with the dollar amount that the other insurance company paid for an other party liability claim. Populated only on claims from raw data."
+    },
+    {
+      "name": "O_INS_CO_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field represents the intended insurance carrier.  It indicates the Primary insurer, for  Coordination of Benefits."
+    },
+    {
+      "name": "O_INS_SAV_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Other Insurance Savings Amount represents the amount of savings realized by performing the other insurance investigation. It has no MHS equivalent and is populated only on claims sourced from raw data."
+    },
+    {
+      "name": "O_SBS_LIA_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Other Subscriber Liability is the remaining amount due from the subscriber, which is not included in subscriber liability specific categories.\nFor HMK claims -- This amount field equals the sourced member penalty amount -- med_clm_ln.PNLTY_AMT"
+    },
+    {
+      "name": "DX_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which represents a classification for determining the nature or cause of an illness, injury or condition. The coding structure is the International Classification of Diseases, Clinical Modification (ICD-CM)."
+    },
+    {
+      "name": "DX_2_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which represents a classification for determining the nature or cause of an illness, injury or condition. The coding structure is the International Classification of Diseases, Clinical Modification (ICD-CM)."
+    },
+    {
+      "name": "DX_3_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which represents a classification for determining the nature or cause of an illness, injury or condition. The coding structure is the International Classification of Diseases, Clinical Modification (ICD-CM)."
+    },
+    {
+      "name": "DX_4_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which represents a classification for determining the nature or cause of an illness, injury or condition. The coding structure is the International Classification of Diseases, Clinical Modification (ICD-CM)."
+    },
+    {
+      "name": "HCPCS_PROC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The difference between the CPT coding system and HCPCS codes lies primarily in their purpose, structure, and usage. CPT (Current Procedural Terminology) is a five-digit numeric code used universally by healthcare providers to report medical, surgical, and diagnostic services for billing purposes. CPT codes are developed and owned by the American Medical Association.\n\nOn the other hand, HCPCS (Healthcare Common Procedure Coding System) is alphanumeric and comes in two primary levels and a third local level. Level I HCPCS codes are also known as CPT-4 (Edition 4) codes, while Level II are used to identify products, supplies, and services not included in the CPT standardized coding system, primarily for Medicare and Medicaid. HCPCS codes are owned in the public domain created by Centers for Medicare and Medicaid Services."
+    },
+    {
+      "name": "HCPCS_PROC_MOD_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code representing the modifier, which is a means to indicate that a procedure (or service) can be altered by some specific circumstance but not change its general definition."
+    },
+    {
+      "name": "HCPCS_PROC_MOD_2_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code representing the modifier, which is a means to indicate that a procedure (or service) can be altered by some specific circumstance but not change its general definition."
+    },
+    {
+      "name": "MHS_TP_OF_SRVC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Type of Service Code field is a user-defined code that indicates the category of service provided to a member. Types of service may be broad (such as medical, dental, emergency) or specific (such as cancer treatment or infertility treatment). The code must be added to a claim line during claims entry in order to have the appropriate effect on adjudication"
+    },
+    {
+      "name": "RCV_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The Received Date is the date a claim was received by the Independence Family of Companies."
+    },
+    {
+      "name": "REVN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which identifies specific accommodations, ancillary services and billing calculations, as determined by the National Uniform Billing Committee (NUBC). Example: 0148  PRIVATE ROOM DELUXE - REHABILITATION"
+    },
+    {
+      "name": "SRVC_UNIT_CNT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The quantity amount for a service requested.  Also known as requested Units for authorizations."
+    },
+    {
+      "name": "SPRV_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A unique PhilProv identifier for a provider or practitioner."
+    },
+    {
+      "name": "SPRV_SPCLTY_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Servicing provider specialty code"
+    },
+    {
+      "name": "SPRV_LN1_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The first street address"
+    },
+    {
+      "name": "SPRV_LN2_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The second street address"
+    },
+    {
+      "name": "SPRV_CITY_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Name of the city in the address"
+    },
+    {
+      "name": "SPRV_ST_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The standard alpha abbreviations for  United States states and territories and Canadian provinces."
+    },
+    {
+      "name": "SPRV_ZIP_5_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The standard 5 digit zip code used by the USPS."
+    },
+    {
+      "name": "SRVC_PLC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Service Place Code indicates the location of a provided medical service for a specific medical claim line ."
+    },
+    {
+      "name": "ITS_SPRV_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The rendering provider identifier."
+    },
+    {
+      "name": "SRC_REF_CLM_LN_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference claim line number represents the line for an individual service billed on the claim as found on the claim record. Claims sourced from raw data: RAW20-LINE-NUM. Claims sourced from CDW: CLM_LN_NO. Claims sourced from MHS: LINENO"
+    },
+    {
+      "name": "SRC_REF_MHS_PCP_PRV_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS primary care physician (PCP) provider identification number is the PCP as found on the claim record."
+    },
+    {
+      "name": "SRC_REF_SPRV_NPI_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The servicing provider's national provider identifier (NPI) number as submitted on the claim record."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference billing vendor provider identification number as found on the claim record."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_NPI_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing provider's national provider identification (NPI) number that comes in on the claim record from the source system."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_PAYEE_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The name of the billing provider as found on the claim from the source system. Claims sourced from raw data:  RAW15-BILL-PVDR-PAYEE. Claims sourced from MHS:  VENFST VENMID VENLST"
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_1_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing vendor provider\u2019s address line 1 as defined in the claim record from the source system."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_2_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing vendor provider\u2019s address line 2 as defined in the claim record from the source system."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_CITY_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing vendor provider\u2019s city as defined in the claim record from the source system."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_ST_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing vendor provider\u2019s abbreviated state code as defined in the claim record from the source system."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_ZIP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference billing vendor provider zip code is the postal code of the billing provider's address as found on the claim record."
+    },
+    {
+      "name": "SRC_REF_BVND_PRV_TAX_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing vendor provider\u2019s tax identifier (ID) as defined in the claim record from the source system."
+    },
+    {
+      "name": "SPRV_TAX_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The tax id number of the servicing provider."
+    },
+    {
+      "name": "PROC_ORDER_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "A relative number, unique within claim, to enumerate the procedure codes for a claim in the same order as the source system.  Does not imply priority."
+    },
+    {
+      "name": "ICD_PROC_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which specifies the procedure performed for definitive health care treatment, rather than diagnostic or exploratory purposes, or that it was necessary to treat a complication."
+    },
+    {
+      "name": "ICD_PROC_2_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which specifies the procedure performed for definitive health care treatment, rather than diagnostic or exploratory purposes, or that it was necessary to treat a complication."
+    },
+    {
+      "name": "ICD_PROC_3_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which specifies the procedure performed for definitive health care treatment, rather than diagnostic or exploratory purposes, or that it was necessary to treat a complication."
+    },
+    {
+      "name": "PROC_TP_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code identifying the kinds of Procedure codes received during claim submission, such as \"Principal\" Procedure and \"Other\" Procedures."
+    },
+    {
+      "name": "BVND_PRV_NPI_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The National Provider Identifier (NPI) for a billing vendor provider."
+    },
+    {
+      "name": "BVND_PRV_ST_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The abbreviated state code of the billing vendor provider."
+    },
+    {
+      "name": "BVND_PRV_PAYEE_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Billing Vendor Provider Payee Name"
+    },
+    {
+      "name": "BVND_PRV_TAX_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The tax identifier (ID) for a billing vendor provider."
+    },
+    {
+      "name": "BVND_PRV_SPCLTY_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The specialty of a provider"
+    },
+    {
+      "name": "SRC_REF_ICD_PROC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The procedure code as it was brought in from the source system - before any formatting is done."
+    },
+    {
+      "name": "SPRV_ORG_LOC_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The name of a provider which is not an individual practitioner.  May refer to a group practice or other organization."
+    },
+    {
+      "name": "PRV_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Code to identify the type of provider"
+    },
+    {
+      "name": "COB_RCVR_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "For MHS and LEG claims, this measure is the minimum of the Coordination of Benefits Amount or the difference of the allowed amount minus member liability.\nFor HMK claims, this is the amount the first other payer paid for the whole claim.  It is a header level measure that is stored on one line of the claim in the HMK EDW using the \"minimum line logic\" (which cannot be duplicated in the AEDW).  Thus, for HMK claims in the AEDW, this measure is reliable only for original claims (where the process status is 'A').  It is not reliable on adjustments.\nBig pipe field name is EACOPL_PD_AT_1\nHMK claim note - HMK systems allow for up to 3 other payers per claim.  However, most COB/OPL claims have only 1 other payer indicated."
+    },
+    {
+      "name": "COB_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "For MHS this is the difference of what we would have paid if primary between what we paid as secondary.  \nFor PlanMate (LEG)claims, this is the Other Insure Paid Amount.\nFor HMK claims, this is the \"provider cutback amount\" which is the amount that is \"withheld from\"/not paid to the provider because other payers have paid/will pay on the line.   This measure will be populated by/in OSCAR for both claims with actual COB where the other payer(s) EOB(s)is available and potential COB where a possible other payer is indicated by subscriber supplied information or data on the claim itself.  In the case of potential COB, this measure is usually set to the allowed amount.\nOSCAR fieldname is AF5-AMT.  Big pipe/EUAL fieldname is EACLOPL_CTB_AT.\nHMK claim note - HMK systems allow for up to 3 other payers per claim.  However, most COB/OPL claims have only 1 other payer indicated.  This measure takes into account ALL other payers."
+    },
+    {
+      "name": "COB_SAV_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "For MHS and LEG claims, this measure is the minimum of the Coordination of Benefits Amount or the difference of the discounted allowable charges minus member liability.\nFor HMK claims, it is the COB/OPL savings amount for the line as calculated by HMK systems.  The AEDW measure is directly sourced from EACLOPL_MCDR_CTB_AT"
+    },
+    {
+      "name": "DATA_SRC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the source system of the associated data."
+    },
+    {
+      "name": "NDC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The NDC, or National Drug Code, is a unique 11-digit product identifier for human drugs in the United States. The code is present on all nonprescription (OTC) and prescription medication packages and inserts."
+    },
+    {
+      "name": "AUTO_ADJU_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Auto Adjudication Indicator determines whether a specific medical claim line was automatically processed by the claims processing system or if a claims examiner manually intervened to achieve adjudication."
+    },
+    {
+      "name": "DSCNT_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The portion of a claim that is reduced due to a discount arrangement with a provider.  Also known as Not Paid Amount for Behavioral Claim/Magellan Source."
+    },
+    {
+      "name": "ITS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Interplan Teleprocessing System (ITS) Code represents the type of ITS claim being processed. ITS is the system for processing out of area home or host claims among the BCBS plans. In MHS, the ITS code was associated with an ITS hold code on the BLR041 screen. In raw data this is sourced from the NPI (National Program Indicator) field."
+    },
+    {
+      "name": "REVN_DRG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The revenue DRG code is the diagnosis related group code that represents a comprehensive medical summary of the services rendered during an acute inpatient admission; assigned by hospitals to classify inpatient claims for payment purposes, when it is assigned as a new line of the claim. The first digit of the revenue DRG code is always a 'D', which indicates that the subsequent 3 digits represent a DRG instead of a UB92 revenue code."
+    },
+    {
+      "name": "WHOLD_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Holds the payment amount that should have been reimbursed to a provider but was not because the provider is also the customer (commonly referred to as a \"self insured domestic customer\").\nFor IBC and AHNJ claims from PA providers participating in the IPPIP program (a provider quality incentive program), this field will also contain the IPPIP withheld amount.\nAs of 1st quarter 2017, AHA does not participate in the IPPIP program."
+    },
+    {
+      "name": "OPR_PAY_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The most current paid date for a claim."
+    },
+    {
+      "name": "ORIG_CLM_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This Claim# is the first number assigned to a claim.  A claim can be copied to a new claim number due to a reversal in payment, but still is related to the first claim.  The Original claim number will allow a user to link the series of claims together.  If claim was from the Tingley system, then this field will be derived from Source Claim# field."
+    },
+    {
+      "name": "PORG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The PORG Code is assigned in MHS. This field represents a network grouping of providers, which can be utilized in determining capitation payments, fee schedules and fund classifications."
+    },
+    {
+      "name": "SRC_REF_BENE_PKG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference benefit package code represents the benefit package that applies to a member. The benefit package contains all the benefits, limits, copayments, deductibles, etc. for which the member is eligible. Claims sourced from raw data use a transformation rule using these fields: RAW20-CALC1-PLAN_CODE RAW20-CALC1-LEVEL-CODE RAW20-CALC1-COVERAGE_TYPE RAW20-CALC2-PLAN_CODE RAW20-CALC2-LEVEL-CODE RAW20-CALC2-COVERAGE_TYPE. Claims sourced from CDW: PPO_MED_CLM_LN. Claims sourced from MHS: BENPKG."
+    },
+    {
+      "name": "SRC_REF_EXR_CLM_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "For PlanMate claims, the external claim number is the PBS Raw data Claim number (RAW10-PBS-CLAIM-NUM). For MHS claims this contains the value in EXTCLM which appears to contain the CIS Claim ID 94% of the time."
+    },
+    {
+      "name": "SRC_REF_GRP_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "An identifier assigned by the source application or external data source for the group-related data extracted to this table."
+    },
+    {
+      "name": "SRC_REF_MBR_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference member identification number is the member number from the source system."
+    },
+    {
+      "name": "SRC_REF_NDC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference National Drug Code (NDC) is the NDC code that comes in on claims."
+    },
+    {
+      "name": "SRC_REF_PRPKG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "An identifier from the transaction file for a Benefit Package or Benefit Product  \nAlias:  MHS Benefit Package, ICIS Product ID , Legacy Coverage Type + Plan + Level, *OSCAR Customer Product Code (CPC_ID)\nExample:  MHS Benefit Package = IFAF is \"POS PLUS 7A\" - a benefit package which includes medical and ancillary coverages   \nICIS Product ID =  1877314833 is \"KEYSTONE POS PLUS 7A FLEX 1007 MED/SURG\" -  a medical plan with specific benefits and co-payment amount.  \nICIS Product ID =  1876744537 is \"RX DRUG CATALYST 1007\" -  an RX coverage with specific benefits and co-payment amount\n\n*Highmark Medical Claims: The SRC_REF_PRPKG_CD are Customer Product Codes known as CPC ID values which contain the business rules used in claim processing for a plan design/subscriber/member/group. Note: The Customer Product ID sourced from Highmark Medical Claim files is also used to populate the SRC_REF_CVG_CD."
+    },
+    {
+      "name": "SRC_REF_PRPKG_TIER_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS benefit and rate tier from the transaction file.  In special circumstances, a tier may contain different coverages.  \nThis column is not used for Legacy data or HMK data, and will default to '~' for those source systems.  \nExample: S991 = SINGLE STANDARD, F411 = FAMILY MEDICAL DCA & HRA"
+    },
+    {
+      "name": "ITS_HS_PLN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The BCA Plan Code is a code used to uniquely identify Blue Cross and Blue Shield plans. For a HOME/HMDP claim, this is the BCA plan code of the hosting plan."
+    },
+    {
+      "name": "COB_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates whether or not COB processing is applicable to a pharmacy claim."
+    },
+    {
+      "name": "COB_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Coordination of Benefits Code identifies whether the IBC Family of Companies (IBC FOC) is the primary payor or the secondary payor for the claim line. See the Business Rule document on Sharepoint for how these are mapped from the various data sources (Highmark, MHS, Planmate).  Typical values are P for Primary, S for Secondary, M for Secondary to Medicare."
+    },
+    {
+      "name": "CLM_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates whether a specific medical claim is approved or not for payment (i.e. whether or not the claim has any lines that are paid). Payment may be positive, negative (e.g. reversal), or zero (payment covered by COB or subscriber liability)."
+    },
+    {
+      "name": "PAYEE_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Payee 1 Code indicates to whom payment will be made. For MHS sourced claims this is a direct move from PAYCOD. For claims sourced from raw data the assigned indicator and the history load indicator are used to derive this."
+    },
+    {
+      "name": "SRC_REF_AUTH_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Source Reference Authorization Number is the MaxMc authorization number.  This field along with the AUTH_SEQ_NO is the key to the MAXMC Authorization data in AEDW."
+    },
+    {
+      "name": "SRC_REF_SPRV_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the kind of a provider.  Used primarily to distinguish different types of facilities and ancillary providers.  Identifies if a corp. ID is a provider, practitioner or a solo provider. 'P' for Practitioner, 'G' for Provider, 'B' for both. (Hospital, Ancillary, Pharmacy)"
+    },
+    {
+      "name": "SRC_REF_MKT_SEG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code which defines segments of the business into groupings for financial reporting and underwriting purposes as found on the claim record."
+    },
+    {
+      "name": "USER_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The ID of the user of an application.  Used widely, can only be used to match/join data in specific contexts.  e.g. in FYI, the user_id is the id of the FYI user, which does not transfer to the user_id in the AUTH_USER table of Big Query."
+    },
+    {
+      "name": "CLM_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Universal field containing the source specific medical claim id."
+    },
+    {
+      "name": "COB_INS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code that represents the type of other insurance in a COB situation.  For example - Workman's Comp, Medicare Part A."
+    },
+    {
+      "name": "ACK_BUS_UNIT_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the ACK Business UNIT as used by Highmark, which indicates a business company, e.g., QCC, IBC, Keystone, etc. Although a different value for IBC PS GL business unit, there is a 1-1 relationship between the two."
+    },
+    {
+      "name": "ACK_ICM_CTL_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the IC part of the ACK ICRC:\n    ACK IC (3 bytes)  income control\n    ACK RC (3bytes)  rating category (fully insured or self-funded )\nACK_ICRC along with ACK_Business_UNIT will determine PSGL Market."
+    },
+    {
+      "name": "ACK_RGN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Highmark's ACK region corresponds to PS GL Operating UNIT (ie.  PANC, PASE). This field will be defaulted in the Highmark system.  IBC PS GL Operating unit will be derived from ACK Business Unit and ACK Product."
+    },
+    {
+      "name": "ACK_PROD_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the ACK Product code as used by Highmark.  This can be used to find the IBC PS GL product code. Many IBC product codes can map to one ACK product code.  (Examples of Products:  HMO standard, Drug BASIC, CHIP etc)"
+    },
+    {
+      "name": "ACK_RT_CTG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the RC part of the ACK ICRC:\n    ACK IC (3 bytes)  income control\n    ACK RC (3bytes)  rating category (fully insured or self-funded )\nACK_ICRC along with ACK_Business_UNIT will determine PSGL Market."
+    },
+    {
+      "name": "ADJU_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Quotes the monetary gross allowed amount reduced to reflect deductibles, coinsurances, COB, maximums, and copay amounts, plus ITS line access fee amount and MSP principle and penalty amounts.\n\nHMK Source Field = MEXCED_CRIT_COMB.MEXCED_ADJUD_AT"
+    },
+    {
+      "name": "AEDW_BVND_AFL_PRV_SK",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "A unique identifier assigned by AEDW to each occurrence of a Provider."
+    },
+    {
+      "name": "ALR_PRV_RDCTN_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "This value indicates that the claim was manually adjusted and the payment amount to the provider has been reduced."
+    },
+    {
+      "name": "ALR_SPCLTY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Special alteration is an alteration applied manually by a reviewer.  This is an unprogrammed benefit. \u00a0It is subtracted from the Allowed Charge to get to Payment Amount"
+    },
+    {
+      "name": "ALR_SUPP_CREDIT_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ICD_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "International Classification of Diseases (ICD) Version ID - Values '9' or '10'.  All diagnosis and procedure codes on a single claim must be from a single version."
+    },
+    {
+      "name": "MED_SCG_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The claim line surcharge amount contains a value calculated for the claim service that may be paid to an entity other than the billing vendor for the claim. This amount is typically paid to the state (New York, Massachusets etc.).  \nThis is essentially a sales tax (use tax) on medical services.  In 2016, it is charged by several states of which New York is one."
+    },
+    {
+      "name": "MSP_RTN_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Represents the amount the primary payor is refunding to the medicare recovery contractor per the medicare secondary payor demand case.    HMK Source Field = EACLMDSP_RTND_AT"
+    },
+    {
+      "name": "MSP_PNLTY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Represents the calculated penalty amount being sent to the medicare recovery contractor of department of treasury.    HMK Source Field = EACLMDSP_PEN_AT"
+    },
+    {
+      "name": "OPL_CARR_PAY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Other Party Liability Carrier Paid Amount    HMK Source Field =  EACL_OPL_CARR_PD_AT"
+    },
+    {
+      "name": "POSTED_GL_YR_MO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "The Posted Year Month is the year and month a claim line was posted to the general ledger. This Information Layer attribute is derived by extracting the year and month from the POSTED_GL_DT field.    \nHMK: MEXCED_LD_CYC_DT  EACLPS_CD"
+    },
+    {
+      "name": "POSTED_GL_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The load date is the control file date received on the big pipe extract.  For Highmark claims, this date represents the date that an adjudicated claim is processed for payment and the General Ledger recognizes the transaction (claim).  Claims can have multiple posted GL dates due to adjustments and therefore multiple adjudications. This date is not the payment date, which occurs later (for Highmark a few days lag) when the check is cut for the provider."
+    },
+    {
+      "name": "PRICE_DTR_BENE_BASE_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "A monetary amount which denotes a \"unit\" base price type for a service line item based on a benefit pricing provision. This Benefit Base Amount times the number of services (units) will generate the Price Base Amount. (See Pricing Base Amount)    HMK Source Field = EACL_BEN_BSE_AT"
+    },
+    {
+      "name": "SBS_O_LIA_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "This amount represents the specific detailed claim line alteration types, including various Copays, Deductibles, Co-insurances, Subscriber Penalties, DME allowances, Private Room Differentials, Amount Exceeding Maximums, etc (32 allowed values/types in OS\n\nHMK Source Field = MEXCED_CRIT_COMB.EACLA_AT_OSL"
+    },
+    {
+      "name": "SRC_REF_DATA_SRC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Data source code found in source system or file. Source reference values may not correlate to AEDW reference data code sets."
+    },
+    {
+      "name": "USE_NON_COV_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Usage Non-Covered Amount field contains the calculated usage non-covered amount.  Typically, non-covered amounts exceed a usage limit on a benefit."
+    },
+    {
+      "name": "MED_CLM_LN_PCS_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Code which represents the process status of a claim line - 'A' active, 'V' for void, 'J' for adjusted, 'H' for history, etc. This code is derived as claims are sourced to the data warehouse."
+    },
+    {
+      "name": "DI_BILL_EXR_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates that a Data Integrity (DI)  process modified the row and the Claims Billing system has indicated they need to extract the rows effected by the DI."
+    },
+    {
+      "name": "DI_RECORD_STS_LN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "For HMK claims -- A 'D' indicates an inactivation (virtual delete) because of a Data Integrity fix (Data fix in the HMK EDW).\nFor AHA claims -- A \"D\" indicates an inactivation (virtual delete) as a result of monthly processing.  Will only occur with data from the AHA LDW system (SYS_SRC_CD = 'AHALD')"
+    },
+    {
+      "name": "MED_CLM_REJ_RSN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "See REF_REJ_RSN for descriptions of medical claim rejection reason descriptions."
+    },
+    {
+      "name": "MED_CLM_REJ_RSN_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This column is obsolete and currently contains the same value as and has been replaced by REJ_RSN_TP_CD.  Please see REJ_RSN_TP_CD for more information."
+    },
+    {
+      "name": "SRC_REF_SRVC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The submitted revenue code field contains information submitted on the claim by the provider. It may contain hcpcs or revenu codes."
+    },
+    {
+      "name": "MED_CLM_LN_REJ_RSN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "For general code and code description lookups, use table REJ_RSN_CD. For specific lookups from codes in MED_CLM or MED_CLM_LN tables, join to table REJ_RSN on the REJ_RSN_ID. This field may not be populated in records from HPODS (Health Rules CFI) where most messages are stored at the claim header rather than at the claim line. The code tables named MED_CLM_LN_REJ_RSN_CD and MED_CLM_REJ_RSN_CD are obsolete and do not contain valid descriptions."
+    },
+    {
+      "name": "MED_CLM_LN_REJ_RSN_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Reject reason type code descriptions are available in REFCD_REJ_RSN_TP_CD view.  To see the descriptions for this code value, be sure to join to REFCD_REJ_RSN_TP_CD in GA or join to REJ_RSN_TP_CD in IL."
+    },
+    {
+      "name": "BATCH_CTG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Batch Category Code is the External Processing Interface for Claims which describes the disposition process through which a claim was processed (eg. ITS Control, BlueCard)."
+    },
+    {
+      "name": "SRC_REF_ACL_EXR_MBR_PFX_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The alpha prefix for the member as submitted by the ITS system."
+    },
+    {
+      "name": "SRC_REF_SBS_UMI_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The source reference subscriber identification number represents the contract holder number as found on the claim. For claims sourced from MHS this is a direct move from XTRSUB. For claims sourced from raw data this is the subscriber number and individual number"
+    },
+    {
+      "name": "SRC_REF_MBR_ECI_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Member Enterprise Consumer ID.  This is Highmark's unique ID for a person (member level)."
+    },
+    {
+      "name": "SRC_REF_SPRV_IN_NTWRK_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Servicing (performing) provider participation to a specific network indication.  This field works hand-in-hand with the above field, PRV_NWK_PARN_IN    HMK Source Field = PERF_PRV_NWK_PARN_IN"
+    },
+    {
+      "name": "POS_OPE_ACS_GL_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Point of Service Open Access General Ledger Indicator determines if the medical claim line was processed as a self-referred POS claim line. Also known by the acronym POGLI, pronounced po-glee."
+    },
+    {
+      "name": "SRC_REF_SPRV_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Source Reference Servicing Provider  ID contains the value of the performing provider's identifier as submitted on the claim record.\nFor AHA - for the Health Rules data source - Servicing provider IDs and information is NOT populated for ITS claims."
+    },
+    {
+      "name": "CLM_SRVC_TO_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The ending date of service for a facility medical claim. Applies primarily to inpatient admissions and normally corresponds with date of discharge.  This attribute will not always be populated for professional claims, but, when it is, is represents the maximum line service to date."
+    },
+    {
+      "name": "CLM_SRVC_FROM_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The beginning date for a medical service on a medical claim.  For an inpatient facility claim it will represent the admission date unless the claim is an interim bill.  For an interim bill it will represent the beginning date of service billed on the claim.  For an outpatient facility claim it will represent the earliest date of service on the claim.  For a professional claim it will represent the earliest service date at the claim line level."
+    },
+    {
+      "name": "SRC_REF_SPRV_TXMY_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Servicing/Performing provider taxonomy code -- The Healthcare Provider Taxonomy Code Set is a hierarchical code set that consists of codes, descriptions, and definitions.  Healthcare Provider Taxonomy Codes are designed to categorize the type, classification, and/or specialization of health care providers.  The Code Set consists of two sections:  Individuals and Groups of Individuals, and Non-Individuals.  The Code Set is updated twice a year, effective April 1 and October 1."
+    },
+    {
+      "name": "PAYEE_LN_1_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Payee 1 Code indicates to whom payment will be made. For MHS sourced claims this is a direct move from PAYCOD. For claims sourced from raw data the assigned indicator and the history load indicator are used to derive this. HMK Source Code = EACPRT_CD"
+    },
+    {
+      "name": "PAYEE_LN_2_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Payee 1 Code indicates to whom payment will be made. For MHS sourced claims this is a direct move from PAYCOD. For claims sourced from raw data the assigned indicator and the history load indicator are used to derive this."
+    },
+    {
+      "name": "INFOCUS_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Independence Family of Companies Underwriting System (InFocus) Identifier is the key assigned to a benefit plan by the INFOCUS system.  The INFOCUS ID links the benefit plan across multiple IBC and HMK systems including: INFOCUS, Product Configurator, BUS, CRM, ICIS (HMK) and AEDW."
+    },
+    {
+      "name": "ENRL_ADJU_BENE_DTR_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Represents, for a network related subscriber program, the level at which the service line is processed. This excludes the participating provider network. This code is specified by the provider type benefits provision.    HMK Source Field = MEXCED_CRIT_COMB.EACPEABD_CD"
+    },
+    {
+      "name": "DRVD_ECT_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Derived Encounter Type Code on the Medical Claim Line Derived Data table indicates the type of capitated encounter loaded into AEDW from Highmark claims data feed."
+    },
+    {
+      "name": "MED_CLM_REJ_RSN_ID",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "MED_CLM_LN_REJ_RSN_ID",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_BVND_IN_NTWRK_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Billing provider participation to a specific network indication.  This field works hand-in-hand with PERF_PRV_NWK_PARN_IN    HMK Source Field = PRV_NWK_PARN_IN"
+    },
+    {
+      "name": "ADM_TM_HR_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "Time of Patient Admission"
+    },
+    {
+      "name": "DSCHG_TM_HR_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "Time of Patient Discharge"
+    },
+    {
+      "name": "MED_RECORD_REF_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "HMK Source Field = EAC_SBMD_INSM_MREC_NO"
+    },
+    {
+      "name": "COV_UNIT_CNT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The covered unit count is to report the number of paid units."
+    },
+    {
+      "name": "MBR_LIA_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Non-covered member amount"
+    },
+    {
+      "name": "SPRV_LIA_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Non-covered provider amount"
+    },
+    {
+      "name": "ITS_SERIAL_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Identifies the unique number assigned to each ITS Standard Claims Collection Facility (SCCF) claim.  The structure of the SCCF Number is as follows: Plan Number (1 - 3), Julian Date - CCYYDDD (4 - 10), Sequential Number (11 - 15), Suffix (16 - 17).  Original claims have a suffix of '00', repays have an incremented suffix '01', '02' etc. Sourced for HOST/HSPD and HOME/HMDP claims."
+    },
+    {
+      "name": "DATA_DFFRNTR_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Business Process Data Differentiator derived by the Highmark EDW inbound claim process based on business rules that analyze all claim line level data and derive the best Data Differentiator assignment for all the data rows associated to a claim.  Highmark enGen field EDW_ASND_BPD_ID. There are two valid values for Independence Health Group (IHG):  1 (National Alliance Business) and 9 (IBC Migrated or New to IHG Blue). For the NextGen migration, this field will default to \u20189\u2019 for all NextGen claims due to the number of processes that have a filter on DATA_DFFRNTR_ID = \u20189\u2019 for excluding National Alliance. Although the distinction will not be relevant in NextGen, the idea is to default in a manner that will not require code changes on filters."
+    },
+    {
+      "name": "SRC_REF_SPRV_PAR_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Source Reference Billing Provider Participating Status Code field contains the value of the BILLING provider's contract with the plan as found on the claim record for the service date(s) of the claim (service begin date is used as POS).  This field is populated for both MHS and HMK claims.  For MHS claims, this field also contains the tier code for plans with tiered networks (mostly those of SIDC customers).\nPar status values are:  PP = Participating provider, NP = Non-participating provider.\nNOTE - this field was incorrectly named as the performing provider par status at onset and cannot be changed at this point."
+    },
+    {
+      "name": "CHK_NO",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "A string of digits that identifies a reimbursement check. EFT payments for medical claims have check numbers beginning with 099 or 99.  Manual payments begin with 77. Capitation payments begin with 089 or 88. If the check starts with any other number, then it is a paper check."
+    },
+    {
+      "name": "MED_CLM_HLD_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The medical claim hold code is a code used to suspend, deny or describe payment information associated with a claim. Hold codes are applied to claims received from the specified provider/member/vendor/group/authorization during claims processing. For MHS claims, it is sourced from HOLDCD. The MHS Claims Processing system is obsolete and no longer used.  \n\nFor Oscar claims these codes are sourced from EACAET_CD1-6 at the header level and the line level contains the EACL_SAE_CD1-10.  In HMK systems, these codes are commonly called \"SAC\" codes."
+    },
+    {
+      "name": "CTC_HLDR_AGRMT_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A unique identifier which is assigned by a Blue Cross plan or another source to a subscriber\ncontract. This identifies an applicant subscriber and eligible dependents"
+    },
+    {
+      "name": "CLM_ADJ_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "The date on which a claim adjustment is posted to the automated processing system. An adjustment results from a change to the claim data and/or the associated service line items after the original processing has been completed."
+    },
+    {
+      "name": "CLM_PAY_RCPNT_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "DRVD_ICD_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "CLM_LN_PRC_TIER_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code that represents the tier at which a line was paid for claims where the product is associated with a provider network (HMO, PPO, etc products) with PA being the highest tier and PZ being out of network.  Does NOT apply to claims for traditional indemnity products which are not associated with provider networks."
+    },
+    {
+      "name": "SELF_INS_DMS_CLM_LN_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "An indicator denoting whether a claim line is considered Self Insured Domestic.  The SIDC indicator denotes a customer which is also a facility provider and their employees have IBC insurance.  The provider is not billed, and the claims are processed with a zero amount in the Paid Amount.  This indicator (Y, N) is based on one or more the claim lines which have either a MHS Calc Set value of \"SID\" or the Legacy Special Agreement Indicator for Planmate claim lines.\nFor MHS, LEG -- This field is header level and is stored at the header level only\nFor HMK -- This field is header level but can change with each life cycle so it is stored at the line\nFor AHA -- This field is line level so, within the same life cycle of the claim, some lines can be designated as SIDC and others not.  In the EXT data structure, this is a line level field only."
+    },
+    {
+      "name": "DRVD_GRP_FARG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Derived Group Financial Arrangement Code describes the group's financial arrangement at the point in time the claim was adjudicated."
+    },
+    {
+      "name": "DRVD_ER_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Derived emergency room type codes describe if an emergency room visit resulted in an inpatient admission (IP), ambulatory surgery (AS), triage only (TR) or outpatient visit (ER). Triage was added in January of 2020 because there was a need to segregate emergency room visits as triage or emergent. \nNote: There may be some difficulty identifying the difference between 'TR' and 'ER' claims for pre-Oct 2015 claims."
+    },
+    {
+      "name": "SRC_REF_SPRV_1_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the servicing provider's line 1 address as submitted on the claim. This field and the other servicing provider address fields are not required and are only populated when the provider supplies the location details on the claim. (For example, for Address 1, the population rates by year are: 2014 = 1%, 2015 = 7%, 2016 = 21% and half way through 2017 = 24%.).  For inpatient and outpatient claims, this address is populated less than 5%.  In 2018 the address was defined in 30% of the professional claims.\n\nAnother means to try to identify the servicing address can be achieved by doing a lookup to the provider view(DB_GADWP1V.PRV_PRACTICE_LOC - knowing vendor and the associated practitioner).  If multiple addresses are returned then you cannot confidently assign one of the addresses because many providers have several locations under one NPI. If only one address is returned then it is PROBABLY the place of service."
+    },
+    {
+      "name": "SRC_REF_SPRV_2_ADR",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the servicing provider's line 2 address as submitted on the claim. This field and the other servicing provider address fields are not required and are only populated when the provider supplies the location details on the claim. (For example, for Address 1, the population rates by year are: 2014 = 1%, 2015 = 7%, 2016 = 21% and half way through 2017 = 24%.)\n\nAnother means to try to identify the servicing address can be achieved by doing a lookup to the provider view(DB_GADWP1V.PRV_PRACTICE_LOC - knowing vendor and the associated practitioner).  If multiple addresses are returned then you cannot confidently assign one of the addresses because many providers have several locations under one NPI. If only one address is returned then it is PROBABLY the place of service."
+    },
+    {
+      "name": "SRC_REF_SPRV_CITY_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the servicing provider's city/town name as submitted on the claim. This field and the other servicing provider address fields are not required and are only populated when the provider supplies the location details on the claim. (For example, for Address 1, the population rates by year are: 2014 = 1%, 2015 = 7%, 2016 = 21% and half way through 2017 = 24%.)\n\nAnother means to try to identify the servicing address can be achieved by doing a lookup to the provider view(DB_GADWP1V.PRV_PRACTICE_LOC - knowing vendor and the associated practitioner).  If multiple addresses are returned then you cannot confidently assign one of the addresses because many providers have several locations under one NPI. If only one address is returned then it is PROBABLY the place of service."
+    },
+    {
+      "name": "SRC_REF_SPRV_ST_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The standard alpha abbreviations for United States states and territories and Canadian provinces for a servicing provider as submitted on the claim record.\n\nThis field and the other servicing provider address fields are not required and are only populated when the provider supplies the location details on the claim. (For example, for Address 1, the population rates by year are: 2014 = 1%, 2015 = 7%, 2016 = 21% and half way through 2017 = 24%.)\n\nAnother means to try to identify the servicing address can be achieved by doing a lookup to the provider view(DB_GADWP1V.PRV_PRACTICE_LOC - knowing vendor and the associated practitioner).  If multiple addresses are returned then you cannot confidently assign one of the addresses because many providers have several locations under one NPI. If only one address is returned then it is PROBABLY the place of service."
+    },
+    {
+      "name": "SRC_REF_SPRV_ZIP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The is the servicing provider's zip code as submitted on the claim. This field and the other servicing provider address fields are not required and are only populated when the provider supplies the location details on the claim. (For example, for Address 1, the population rates by year are: 2014 = 1%, 2015 = 7%, 2016 = 21% and half way through 2017 = 24%.)\n\nAnother means to try to identify the servicing address can be achieved by doing a lookup to the provider view(DB_GADWP1V.PRV_PRACTICE_LOC - knowing vendor and the associated practitioner).  If multiple addresses are returned then you cannot confidently assign one of the addresses because many providers have several locations under one NPI. If only one address is returned then it is PROBABLY the place of service."
+    },
+    {
+      "name": "CLM_PCS_LOC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Claim's last/latest OSCAR CCPL. \nA CCPL is a \"Claims Processing Location\" or basically, an OSCAR hold queue.\nPlease note that the active header will contain the last CCPL of the latest life cycle of the claim as identified by EAMEE_ID (SRC_REF_EDW_CLM_ID)."
+    },
+    {
+      "name": "CLM_LN_ITS_ADMIN_FEE_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_PRV_PAR_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field is sourced for HMK claims only.  The ITS (Interplan Teleprocess System) equivalent of the Par/Non-Par applicable only to ITS claims. It represents the participation status of the out-of-area provider for the services listed on the claim. This participation status is specified by the other plan which is the host plan for the claim.  It applies to the BILLING provider.  The field in the ITS system is called \"Classification of Provider\". Note: This field is populated with ~ for ITS Professional claims only."
+    },
+    {
+      "name": "DRVD_PROF_PRV_CLS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Derived Professional Provider Class Code (DRVD_PROF_PRV_CLS_CD) will label a professional claim as either Primary Care Provider ('PCP'), Specialist ('SPCLST'), Mental Health/Substance Abuse (MHSA), Urgent Care ('UC'), or Retail Clinic ('RC').  It is determined by the Claim Line Type Code, Service Place Code and Billing Vendor's Specialty (HMK) or Servicing Provider's Specialty (MHS).  \nValid values are:  'PCP', 'SPCLST', 'MHSA', 'RC', 'UC', '~'"
+    },
+    {
+      "name": "CPFR_CLM_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Source Claim# which this claim was copied from.  This field is used to populate the Original Claim# and Adjustment Indicator."
+    },
+    {
+      "name": "CPYTO_CLM_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Source Claim# which this claim was copied to.  This field is used to populate the Original Claim# and Adjustment Indicator."
+    },
+    {
+      "name": "RVRS_FROM_LN_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The 3 digit line number of the Source Claim line# which this claim line was reversed from.  This field used to populate the Original Claim# and Adjustment Indicator."
+    },
+    {
+      "name": "RVRS_TO_LN_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The 3 digit line number of the Source Claim line# which this claim line was reversed to.  This field used to populate the Original Claim# and Adjustment Indicator."
+    },
+    {
+      "name": "CLM_SBMT_MEDIA_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The claim media type code contains a value which represents how the claim was submitted. Common values include: E electronic, P paper, U unknown"
+    },
+    {
+      "name": "IN_OUT_AREA_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Indicates whether the group's members reside in or out of IBC's service area. this is for National accounts where I and O are set.\n\nValues:\nI = in area\nO = out of area\nM = multi (Legacy)"
+    },
+    {
+      "name": "DRVD_NATL_ALLN_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Derived National Alliance Indicator is set on a claim line and member's coverage to designate that the claim/member belongs to the IBC/Highmark National Alliance program."
+    },
+    {
+      "name": "NTWRK_PROD_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Network Product ID is used to drive facility pricing; refers to the correct rate option needed to price claims."
+    },
+    {
+      "name": "BUILD_VOID_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field is set to Y if the adjustment is a result of a build-void - an adjustment that is done on the same day the original claims lines (those with process status = A) are entered.\nBuild-Voids are done in the HMK OSCAR system when the claim that is to be adjusted does not exist in the OSCAR history files.\nBuild-Voids have also been observed on recent claims (that DO exist in the OSCAR history files) when the reason is a billing provider change.\nThe big pipe (and EDW/EUAL) contain ONLY the voided (process status V) and adjusted (process status J) lines for Build-voids.  The voided lines are NOT loaded to the AEDW because they are \"orphan voids\" - voided lines for which the line being voided does not exist."
+    },
+    {
+      "name": "DRG_PRC_DRVD_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The DRG Pricing Derived Indicator determines whether the inpatient facility claim is a DRG priced claim or a Per Diem priced claim. DRG stands for Diagnosis Related Grouping, which allows the facility with specific contracts to price an inpatient claim as a case for specific stays, rather than using per diem / bed type based methodology."
+    },
+    {
+      "name": "BENE_CTG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Benefit Category Code is a parent grouping for related benefits that are administered within the plan."
+    },
+    {
+      "name": "PREPAY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The amount for a medical service that is considered to have been prepaid to a provider through other reimbursement methods.\nFor encounters (capitated claim lines where CLM_LN_STS_CD = 'C'), the \"would be\" pay_amt is stored in the PREPAY_AMT."
+    },
+    {
+      "name": "MED_CLM_PCS_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ADJ_ACTV_BUS_RQT_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Represents an organization area or external source that is requesting a claim to be reprocessed.  Allowable values are claims admin services, ibc member facility processing, membership accounting, customer service.\n\nHMK Source Field = EACA_CMBAR_CD"
+    },
+    {
+      "name": "CVG_CLSFCT_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field applies to HMK claims only.  It is defaulted for all other data sources such as MHS and LEG.\nThis code provides the member's group coverage name.  For example:  Code X7 is \"Amerihealth Medicare Advantage HMO\". In OCWA, it is labeled \"Class Code\" (in the Group section)."
+    },
+    {
+      "name": "DSCNT_ALOW_CRG_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Discount Allow Charge Amount is Allowable charges minus the Corporate Wide Discount Amount"
+    },
+    {
+      "name": "EDW_LOAD_CYC_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "HMK Source Field = MEXCED_CRIT_COMB.MEXCED_LD_CYC_DT"
+    },
+    {
+      "name": "CLM_UTL_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "HMK Source Field = HCMED_UTIL_CATG_C"
+    },
+    {
+      "name": "ITS_ACS_FEE_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Fee paid to host plans for use of host plans discount.\n(The amount the home plan will reimburse the host plan for use of the host's network and agreements for an ITS claim.  Note that negative access fee amounts on original lines occur when the allowed amount on the claim is greater than the charged amount.)"
+    },
+    {
+      "name": "MEDICARE_COB_EXCL_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "CUST_DSCNT_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The portion of a claim line provider billed amount that is reduced due to a guaranteed discount arrangement with the self-funded customer."
+    },
+    {
+      "name": "BVND_PRV_TXMY_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The taxonomy code, e.g., Ambulatory Health Care Facilities, associated with the billing vendor provider."
+    },
+    {
+      "name": "DRVD_HSP_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "DRVD_ESRD_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "CLM_LN_SFX_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "For AHA LDW data (src_sys_cd = 'AHALD'), the ClaimNumber from the LDW ClaimMaster table.\nFor original claim lines this field will begin as zero and have 1 added to it after each 4 lines.  So, lines 1 - 4 will have ClaimNumber = 00, Lines 4-8 will have ClaimNumber = 01 and so on.\nFor adjustment lines, the value can be the original value or it can be changed to a value between 59-99.  It is the claim's operator discretion on what to make this field on an adjustment.  There are no adjudication system edits that enforce any rules."
+    },
+    {
+      "name": "CREDIT_SUPP_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "For AHA LDW data, the credit/supplement indicator\n0 - indicates original or completely reissued line\nC - indicates a credit - either a full void and a negative net adjustment (money pulled back from the provider)\nS - indicates a supplementary payment - so a positive net adjustment (additional money paid to the provider)"
+    },
+    {
+      "name": "DY_ACL_CNT",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "Days Actual denotes the number of days the patient was in the hospital."
+    },
+    {
+      "name": "SRC_CLM_KEY",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "SK in HRODS for the claim version"
+    },
+    {
+      "name": "REJ_MED_CLM_MSG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "NON_ALOW_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "For AHA legacy data warehouse (LDW) claim lines, the amount of billed charges that is disallowed."
+    },
+    {
+      "name": "CMPO_APC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the APC code used to determine payment"
+    },
+    {
+      "name": "APC_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "CALC_WT_FCT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "This field contains the weight assigned to the APC."
+    },
+    {
+      "name": "DRVD_RT_MKT_SEG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The derived rating market segment code is the rating market segment code associated to the point in time when the service was incurred and it is stamped on the claim so that it is not subject to change.  NOTE: The column RT_MKT_SEG_CD, represents the market segment at the time the data is processed.  For example, if a claim arrives 30 days after the incur date, the market segment that is active on the process date is assigned to the RT_MKT_SEG_CD column."
+    },
+    {
+      "name": "ORIG_SYS_GRP_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS or Planmate group number for legacy claims processed or adjusted by Highmark (RUNOUT_CLM_IND = M or P).  This data is being entered in Highmark free-form note fields that were not previously sourced into AEDW."
+    },
+    {
+      "name": "ORIG_SYS_MBR_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS or Planmate member number for legacy claims processed or adjusted by Highmark (RUNOUT_CLM_IND = M or P).  This data is being entered in Highmark free-form note fields which were not previously sourced into AEDW."
+    },
+    {
+      "name": "ORIG_MHS_ENRL_ACCT_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS enrollment account number for legacy claims processed by Highmark (RUNOUT_CLM_IND = M).  This data is being entered in free-form note fields in Highmark's OSCAR system which were not previously sourced to AEDW."
+    },
+    {
+      "name": "ORIG_SYS_CLM_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The MHS or Planmate Claim ID for legacy claims processed or adjusted by Highmark (RUNOUT_CLM_IND = M or P).  This data is being entered in Highmark free-form note fields which were not previously sourced into AEDW."
+    },
+    {
+      "name": "ORIG_SYS_CUST_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "CLM_UW_FIN_CO_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Independence company, subsidiary or external company (Blue Shield) that has financial responsibility for this claim line.  This value is stamped on the claim line representing a point-in-time value.   \n\nExample: 01 - QCC Insurance Co, 02 - Keystone Health Plan East, 03 - Amerihealth New Jersey, 04 = Amerihealth HMO Inc (PA), 06 - Amerihealth NY, 07 - Amerihealth Insurance Company of NJ, 08 - Amerihealth DE, 09 - QCC unbranded, BC = Independence Blue Cross,  BS = Highmark Blue Shield"
+    },
+    {
+      "name": "CLM_UW_RGN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Underwriting Region Codes used to flag data identified as Independence Pennsylvania business (PASE for Southeast region or PANC for Non-Contiguous counties) or Blue Shield business underwritten by Highmark (BS01, BS02, BS03)."
+    },
+    {
+      "name": "PROT_REVN_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field flags the primary revenue code in the medical claim line as protected or not protected. A protected code is one that is considered sensitive and therefore cannot be readily divulged."
+    },
+    {
+      "name": "CLM_LN_VND_FEE_BILL_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Vendor fee that will be billed to the customer when the customer is self-funded.  Some adjudicated claims are evaluated by third party vendors for the purpose of obtaining additional savings.  When additional savings are obtained, this is the vendor fee that is the responsibility of the customer."
+    },
+    {
+      "name": "CLM_LN_VND_FEE_NO_BILL_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Vendor fee that will not be billed to the customer when the customer is self-funded."
+    },
+    {
+      "name": "GLO_PRC_LN_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_SRVC_FAC_NPI_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is the servicing facility's National Provider Identifier (NPI) provided by the source system."
+    },
+    {
+      "name": "ITS_O_PAYEE_PRV_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The billing provider's number."
+    },
+    {
+      "name": "ADM_TP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code indicating the priority of the admission or visit.  (COD element) \n1 Emergency\n2 Urgent\n3 Elective\n4 Newborn\n5 Trauma Center\n9 Information not available"
+    },
+    {
+      "name": "ADM_SRC_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The location from which the patient was admitted to hospital (from UB92 form).\n0\tTRANSFER FROM A CRITICAL ACCESS HOSPITAL\n1\tPHYSICIAN REF / NORMAL DELIVERY\n2\tCLINIC REF / PREMATURE DELIVERY\n3\tHMO REF / SICK BABY\n4\tTRANSFER FROM HOSP / EXTRAMURAL BIRTH\n5\tTRANSFER FROM SKILLED NURSING FACILITY\n6\tTRANSFER FROM ANOTHER HEALTH CARE FACILITY\n7\tEMERGENCY ROOM\n8\tCOURT / LAW ENFORCEMENT\n9\tINFO NOT AVAILABLE\nA\tTRANSFER FROM A CRITICAL ACCESS HOSPITAL"
+    },
+    {
+      "name": "PAY_PNLTY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "An amount representing an Act 68 penalty fee for late payment.    HMK Source Field = EACLPY_PEN_AT\nThis is the line level interest amount and will be negated on a void.  It is balanced to the financials."
+    },
+    {
+      "name": "CLM_ITR_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Interest Amount field displays the interest amount for the associated claim number. Interest may be due on claims based on how long it has taken to pay the claim.\nOn HMK claims, this is the HEADER level interest amount.  It will be sourced to one line only and it NOT negated on voids.\nLine level interest on HMK claims, use MCL.PAY_PNLTY_AMT."
+    },
+    {
+      "name": "UW_ORG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Underwriting organization code"
+    },
+    {
+      "name": "DRVD_PRV_PAR_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Derived Provider Participating Status Code specifies whether the billing vendor for a specific medical claim line is considered as a participating (aka PAR) or non-participating (aka Non-PAR) provider with the Independence Family of Companies or is a National Access Network Participating Provider. The derived provider participating status code is the same as the sourced provider participating status code except when the provider is a national access participating provider (for HMK: PRICE_DTR_SRC_TP_CD = 'V059').\nPP = Billing Vendor is an IBX Participating Provider;\nNP = Billing Vendor is not an IBX Participating Provider; \nNT = Billing Vendor is a National Access Participating Provider;\nAP = Billing Vendor is an Approved Provider, e.g., MDLive provider."
+    },
+    {
+      "name": "MED_CLM_ADJ_RSN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A code that indicates the reason why an adjustment was done.  This field applies to claims that have been adjusted only.  If a claim has only original line (lines where MED_CLM_LN_PCS_STS_CD is A), then this field will not be populated. For HMK data, Claim Adjustment Reason Code is passed to ICA from the Highmark Source System"
+    },
+    {
+      "name": "MED_CLM_LN_ADJ_RSN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "Claim Adjustment Reason Code Passed to ICA from the Highmark Source System\nMED_CLM_ADJ_RSN_CD"
+    },
+    {
+      "name": "CPFR_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "For lines from HMK, if the line is an adjusted line, the Copy From Number is the LINE NUMBER from which the current line was adjusted.  For HMK ITS HOME/HMPD SF2 adjustments (adjustments done by the hosting plan which are always processed as Reprocess/Re-enter claims in OSCAR) the Copy From Number will be 9999 on all lines of the adjusted claim because the Copy From Line Number is not available from the ITS system."
+    },
+    {
+      "name": "CPYTO_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "A flag which indicates if the claim was copied to another claim.  This field is used to populate the Original Claim# and Adjustment Indicator."
+    },
+    {
+      "name": "PRC_PROT_ELG_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A flag that indicates if the claim is eligible for price protection balance billing (on out of network charges) advocacy.  The price protection program is available to self funded customers and it helps protect members from large balance bills."
+    },
+    {
+      "name": "DRVD_AUTO_ADJU_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field indicates if a particular life cycle of a claim was automatically adjudicated, or not, e.g., manually adjudicated. The values are: 'Y' = Auto Adjudicated; 'N' = Not Auto Adjudicated; '~' = default value. Implemented on 8/31/2021 with an historical update affecting claims where the posted GL date  12/21/2020."
+    },
+    {
+      "name": "DRVD_CLM_LN_BHV_HLH_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field contains a code indicating when the claim line is a behavioral health related service.  To accommodate the business requirements, the values in this code are: 'MGL' = Magellan, which means that it is a Magellan associated behavioral health claim line; 'MAV' = which means it is a behavioral health claim with an authorization initiated by Magellan for Non-Par Provider or Out of Area Behavioral Health Visits:  'BHV' = Behavioral Health, which means that it is a behavioral health claim line but not specific to a third-party vendor; tilde ('~') means it is not a behavioral health claim line. New codes can be added to accommodate possible other third-party vendors.\n\nNote: To identify ALL Behavioral Health Claims use DRVD_CLM_LN_BHC_HLH_CD  '~' instead of listing the individual code values. i.e. ('MGL', 'BHV', 'MAV')"
+    },
+    {
+      "name": "DRVD_CCSR_CTG_PRI_DX_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The principal diagnosis code on a claim as determined CMS rules. The assignment may not necessarily correspond to the first-listed diagnosis code on a claim."
+    },
+    {
+      "name": "DRVD_MED_CLM_PRI_CCSR_CTG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The CCSR Category code assigned to the principle diagnosis code on a claim. The assignment is based on CMS rules which may not necessarily correspond to the first-listed diagnosis code on a claim."
+    },
+    {
+      "name": "DRVD_CCSR_CTG_ICD_VRSN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The ICD version ID for the diagnosis code on a claim starting with ICD version 10. Note:  N/A to ICD Version 09."
+    },
+    {
+      "name": "DRVD_MED_CLM_PRI_CCSR_CHPTR_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "A 3 character abbreviation used to rollup diagnosis codes to a high level category aka body chapter. \nExample: 'END' = 'Endocrine, Nutritional and Metabolic Diseases'"
+    },
+    {
+      "name": "IBC_FOC_LVL_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The Independence Family of Companies Level code is used to group company code rollup IDs under their parent company. For marketing and reporting, this code helps segregate IBC and AHNJ data from AHA data within Independence Health Group (IHG). It can be used in place of DATA_SRC_CD which previously could be used to identify HMK (IBC and AHNJ) vs. AHA data. IBC_FOC_LVL_CD values and descriptions include AHA AmeriHealth Administrators, IBC Independence Blue Cross, IHG Independence Health Group, ~ AEDW Default. The value of IHG is used specifically for downstream processes that group clinical info without regard to company, brand or system.  No single transaction can ever be IHG. The IHG value should show up only in rules/parameters tables, or result sets derived from transactions, like DxCG results. BL for BlueLink will be removed from this table and defined at the brand level."
+    },
+    {
+      "name": "NON_COV_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "The Non Covered Amount represents the total amount not to be paid by the plan.  For claims sourced from MHS it is a direct move from NONAMT. For claims sourced from raw data it is derived coverage not covered, member penalty and provider penalty."
+    },
+    {
+      "name": "CLM_LN_NTWRK_TIER_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_ADJ_RSN_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_ADJU_MSG_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is source reference adjudication message code"
+    },
+    {
+      "name": "SRC_REF_ADJU_MSG_DOM_NM",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This is source reference adjudication message name"
+    },
+    {
+      "name": "CLM_LN_PAY_RLS_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_SYS_CLM_LN_ID",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This column is applicable to NextGen claims only (DATA_SRC_CDs 'HPODS', 'HRODS', 'CFS').  It is the claim line number/ID from the source system.  For Claims from Health Rules/Health Proof (CoreSF/CoreFI), it is the CLAIM_LINE_HCC_ID.  For FEP claims from the CareFirst system (CFS), it is the LINE_NBR from the incoming CLM_LINE interface file.\nNote that this column is NOT numeric.  It is a string.  In Health Rules (HPODS/HRODS), lines are split by adding 2 new lines to the claim with \".1\" and \".2\" after the existing line's CLAIM_LINE_HCC_ID.  FOR EXAMPLE:  If line 2.1 is split, there will be 2 new lines created -- 2.1.1 and 2.1.2."
+    },
+    {
+      "name": "PAY_INTY_COST_ALT_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_ADJ_RCV_DT",
+      "type": "DATETIME",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_ADJ_RQST_CMMT",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_ADJ_RQST_CASH_REFUND_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_ADJ_RQST_CASH_REFUND_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_ITS_RF_DISP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_ITS_DF_DISP_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_DF_DISP_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_IVT_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "TOT_MBR_RSBL_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "Member responsibility as printed on the EOB from ValuTech"
+    },
+    {
+      "name": "INT_CALC_CLEAN_CLM_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": "For nextGen claim data - Date on which all the necessary information was received to process claim line.  This is the date that is used in the interest calculation in the Health Rules system."
+    },
+    {
+      "name": "ITS_RF_TOT_APRV_PAY_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_RF_NET_LIA_AMT",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_RF_EDT_CMP_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "ITS_RF_DISP_DT",
+      "type": "DATE",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "DRVD_FEP_POSTAL_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field denotes whether the FEP Institutional claims (from CareFirst) is R (Runout) / F (FEP) / P (Postal). This field is not applicable for other Data sources"
+    },
+    {
+      "name": "SRC_SYS_CLM_VRSN_NO",
+      "type": "INTEGER",
+      "mode": "NULLABLE",
+      "description": "This field is specific for the CareFirst (CFS) FEP Institutional claims. Denotes the Relative sequence number to identify the version of the claim (lifecycle) in the source for that claim lifecycle. For each claim (DCN) , it starts with 0 and incremented by 1 for every lifecycle of that claim. \n\nNote: The reversal is also considered as an lifecycle in source."
+    },
+    {
+      "name": "SRC_SYS_CLM_PCS_STS_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "This field is specific for the CareFirst (CFS) FEP Institutional claims. Denotes the disposition code in the source for that claim lifecycle. Refer to the code table for values."
+    },
+    {
+      "name": "DRVD_CLM_LN_NSA_IND",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": "The No Surprises Act protects people covered under group and individual health plans from receiving surprise medical bills when they receive most emergency services, non-emergency services from out-of-network providers at in-network facilities, and services from out-of-network air ambulance service providers. Under this act, out-of-network providers cannot send a patient a surprise balance bill for emergency treatment or for out-of-network care provided at an in-network hospital. The act aims to reduce instances where patients face unexpected medical bills due to receiving care from an out-of-network facility or provider during an emergency. This is an indicator at the claim line level and corresponds to specific claim type service codes."
+    },
+    {
+      "name": "DRVD_VND_RVW_CD",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "SRC_REF_HDR_EXR_CLM_2_NO",
+      "type": "STRING",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "PCP_PRV_SK",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": "A unique identifier assigned to each PCP Provider."
+    },
+    {
+      "name": "BVND_PRV_ADR_SK",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    },
+    {
+      "name": "PCP_PRV_ADR_SK",
+      "type": "NUMERIC",
+      "mode": "NULLABLE",
+      "description": ""
+    }
+  ]
+}

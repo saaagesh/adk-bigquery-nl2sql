@@ -1,0 +1,21 @@
+{
+  "project_id": "ihg-dart-edw-dev2",
+  "gemini_project_id": "ihg-vertex-ai-poc",
+  "gemini_model": "gemini-2.5-flash",
+  "gemini_location": "us-central1",
+  "query_timeout": 300,
+  "max_results": 10000,
+  "credentials_path": null,
+  "datasets": [
+    {
+      "dataset_id": "DB_BIDWD2",
+      "description": "DB_BIDWD2",
+      "location": "us-east4",
+      "table_config_files": [
+        "MED_CLM_LN_FACT.json",
+        "MED_CLM_LN_ADDON_FACT.json"
+      ],
+      "tables": []
+    }
+  ]
+}
